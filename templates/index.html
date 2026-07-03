@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <p class="balance-label">Available Balance</p>
+    <div class="balance-display">${{ "%.2f"|format(balance) }}</div>
+    <p class="balance-sub">Your current account balance</p>
+
+    <div class="actions">
+        <a href="{{ url_for('deposit') }}"  class="action-btn action-btn-primary">&#43; Deposit</a>
+        <a href="{{ url_for('withdraw') }}" class="action-btn action-btn-secondary">&#8722; Withdraw</a>
+        <a href="{{ url_for('history') }}"  class="action-btn action-btn-secondary span-2">&#128196; Transaction History</a>
+    </div>
+</div>
+
+<a href="{{ url_for('reset') }}" class="reset-link">Reset Account</a>
+{% endblock %}

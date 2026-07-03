@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Transaction History</h2>
+
+    {% if transactions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date &amp; Time</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Balance After</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for txn in transactions %}
+            <tr>
+                <td>{{ txn.timestamp }}</td>
+                <td>
+                    <span class="badge badge-{{ txn.type | lower }}">{{ txn.type }}</span>
+                </td>
+                <td>
+                    {% if txn.type == 'Deposit' %}
+                        <span style="color:#2e7d32; font-weight:600;">+${{ "%.2f"|format(txn.amount) }}</span>
+                    {% else %}
+                        <span style="color:#c62828; font-weight:600;">-${{ "%.2f"|format(txn.amount) }}</span>
+                    {% endif %}
+                </td>
+                <td>${{ "%.2f"|format(txn.balance) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>No transactions yet.</p>
+        <p><a href="{{ url_for('deposit') }}">Make your first deposit</a></p>
+    </div>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('index') }}" class="back-link">&larr; Back to Dashboard</a>
+{% endblock %}
